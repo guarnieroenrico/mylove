@@ -1,0 +1,10 @@
+OUR MEMORIES - come usarlo
+
+1. Copia le tue foto/video (JPG, PNG, WEBP, MP4, MOV) nella cartella "assets".
+   Consiglio: foto max ~1600 px di lato, video brevi in MP4 (H.264) - i MOV funzionano solo su Safari/iPhone.
+2. Apri "assets/media.js" e scrivi i nomi dei file, ad esempio "assets/noi1.jpg".
+   Il primo e' la foto grande iniziale.
+3. (Opzionale) Metti una canzone in assets/music.mp3.
+4. Doppio clic su index.html per provarlo sul computer.
+5. Per mandarlo a lei: trascina l'intera cartella su https://app.netlify.com/drop
+   e ti dara' un link da aprire su smartphone.
