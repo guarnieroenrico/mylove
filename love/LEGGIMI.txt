@@ -1,0 +1,20 @@
+OUR MEMORIES - come usarlo
+
+Il progetto contiene già le tue 29 foto e 7 video (cartella "assets").
+
+PROVARLO SUL COMPUTER
+  Doppio clic su index.html (Chrome o Safari).
+
+SOSTITUIRE / AGGIUNGERE FOTO E VIDEO
+  1. Copia i file nella cartella "assets" (JPG, PNG, WEBP, MP4; i MOV solo su Safari/iPhone).
+  2. Apri "assets/media.js" e aggiungi o togli righe. L'ordine è quello di apparizione:
+     il primo file è la grande foto iniziale al centro.
+  3. Per i video: se vuoi l'anteprima, metti accanto al video un'immagine con lo stesso nome
+     (video-01.mp4 -> video-01.jpg).
+
+MUSICA
+  Copia una canzone in assets (es. musica.mp3) e in media.js togli le // davanti a window.MUSIC.
+
+MANDARLO A LEI
+  Trascina l'intera cartella su https://app.netlify.com/drop : ottieni un link da aprire
+  sullo smartphone (consigliato: aprilo tu una volta per controllare).
