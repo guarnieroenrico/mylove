@@ -70,7 +70,7 @@ body{height:100vh;overflow:hidden;touch-action:none}
 <button id="mail" aria-label="Messaggio">✉️<i>1</i></button>
 <div id="letter"><div class="card"><b>×</b><h3 id="lh"></h3><p id="lp"></p></div></div>
 <div id="intro">
-  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v3</small>
+  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v4</small>
   <p id="line">“Ho raccolto un po’ dei nostri momenti più belli…”</p>
   <button class="btn" id="go">PLAY</button>
   <button class="btn" id="pick">Prova con le tue foto</button>
@@ -410,10 +410,12 @@ function play(){
   audio.onerror=function(){$('#snd').style.display='none'};
   audio.play().then(function(){$('#snd').style.display='block';gsap.to(audio,{volume:.6,duration:4})}).catch(function(){
     $('#snd').style.display='block';$('#snd').style.opacity=.5;
-    var un=function(){audio.play().then(function(){gsap.to(audio,{volume:.6,duration:3});$('#snd').style.opacity=1}).catch(function(){})};
-    addEventListener('pointerdown',un,{once:true});
+    /* il telefono fa partire l'audio solo dopo un tocco: riprova a ogni tocco finché parte */
+    var ev=['touchend','pointerup','click','keydown'];
+    var un=function(){audio.play().then(function(){ev.forEach(function(e){removeEventListener(e,un,true)});gsap.to(audio,{volume:.6,duration:3});$('#snd').style.opacity=1}).catch(function(){})};
+    ev.forEach(function(e){addEventListener(e,un,true)});
   });
-  $('#snd').onclick=function(){audio.muted=!audio.muted;this.style.opacity=audio.muted?.4:1};
+  $('#snd').onclick=function(){if(audio.paused)return;audio.muted=!audio.muted;this.style.opacity=audio.muted?.4:1};
   gsap.to('#intro',{opacity:0,duration:2.2,onComplete:function(){$('#intro').style.display='none'}});
   document.body.classList.remove('lock');
   var tgt={p:0},cur={p:0};
