@@ -70,6 +70,7 @@ body{height:100vh;overflow:hidden;touch-action:none}
 <button id="mail" aria-label="Messaggio">✉️<i>1</i></button>
 <div id="letter"><div class="card"><b>×</b><h3 id="lh"></h3><p id="lp"></p></div></div>
 <div id="intro">
+  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v3</small>
   <p id="line">“Ho raccolto un po’ dei nostri momenti più belli…”</p>
   <button class="btn" id="go">PLAY</button>
   <button class="btn" id="pick">Prova con le tue foto</button>
@@ -184,6 +185,39 @@ var MODE2=/[?&]anteprima2/.test(location.search),PATH=null,SP=1,SE=1,OFFX=0,OFFY
 var LITE=MODE2&&matchMedia('(pointer:coarse)').matches;
 if(LITE)document.head.insertAdjacentHTML('beforeend','<style>#world{will-change:auto;transform-style:flat}.tile{backface-visibility:visible}#stage{perspective:none}</style>');
 function small(src){return LITE?src.replace(/^assets\/([^\/]+\.jpg)$/i,'assets/mini/$1'):src}
+/* telefono: finale disegnato in un unico canvas, poi foto e video vengono tolti dalla memoria */
+var finCv=null;
+function finale(){
+  var mb=window._mb,d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas'),g=c.getContext('2d');
+  finCv=c;c.width=vw*d;c.height=vh*d;
+  c.style.cssText='position:fixed;left:0;top:0;width:'+vw+'px;height:'+vh+'px;z-index:2;opacity:0;transition:opacity 2.5s';
+  var k=Math.min(vw*.94/(mb[2]-mb[0]),vh*.94/(mb[3]-mb[1])),ox=(vw-(mb[2]-mb[0])*k)/2,oy=(vh-(mb[3]-mb[1])*k)/2,boxes=[];
+  g.scale(d,d);
+  var jobs=tiles.filter(function(t){return t.m}).map(function(t){
+    var it=items[t.i],m=t.m,b={x:ox+(m.x-mb[0])*k,y:oy+(m.y-mb[1])*k,w:m.w*k,h:m.h*k,it:it};boxes.push(b);
+    var src=it.type==='video'?it.poster:it.src;
+    return new Promise(function(done){
+      if(!src){done();return}
+      var im=new Image(),retry=false;
+      im.onload=function(){
+        var q=Math.max(b.w/im.width,b.h/im.height),sw=b.w/q,sh=b.h/q,r=Math.min(b.w,b.h)*.14;
+        g.save();g.beginPath();
+        g.moveTo(b.x+r,b.y);g.arcTo(b.x+b.w,b.y,b.x+b.w,b.y+b.h,r);g.arcTo(b.x+b.w,b.y+b.h,b.x,b.y+b.h,r);g.arcTo(b.x,b.y+b.h,b.x,b.y,r);g.arcTo(b.x,b.y,b.x+b.w,b.y,r);
+        g.clip();g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,b.x,b.y,b.w,b.h);g.restore();done()};
+      im.onerror=function(){if(!retry){retry=true;im.src=src}else done()};
+      im.src=small(src);
+    });
+  });
+  c.addEventListener('click',function(e){boxes.some(function(b){var hit=e.clientX>=b.x&&e.clientX<=b.x+b.w&&e.clientY>=b.y&&e.clientY<=b.y+b.h;if(hit)openLB(b.it);return hit})});
+  Promise.all(jobs).then(function(){
+    document.body.appendChild(c);c.offsetWidth;c.style.opacity=1;world.style.transition='opacity 2s';world.style.opacity=0;
+    setTimeout(function(){
+      tiles.forEach(function(t){if(t.v){t.v.pause();t.v.removeAttribute('src');t.v.load()}});
+      tiles=[];world.innerHTML='';
+    },2600);
+  });
+}
+
 function buildPath(){
   var bx=window._bx;if(!bx)return;
   var rows=3;
@@ -220,6 +254,12 @@ function render(p,force){
     s=sIn*Math.pow(SE/sIn,z);cx=pp[0];cy=pp[1];window._z=z;
     tilt=(12+16*(1-ease))*(1-z);rz=-3*(1-z)*(1-ease*.6);
   }
+  if(LITE&&PATH&&(finCv||p>=PEND)){
+    if(!finCv)finale();
+    var f=clamp((p-PEND)/(1-PEND)*1.5);fxLevel=f;$('#end').style.opacity=f;$('#glow').style.opacity=f*.9;
+    if(f>=1&&!mailOn)showMail();
+    return;
+  }
   world.style.transform=LITE?'translate('+vw/2+'px,'+vh/2+'px) rotate('+rz+'deg) scale('+s+') translate('+-cx+'px,'+-cy+'px)':'translate3d('+vw/2+'px,'+vh/2+'px,0) rotateX('+tilt+'deg) rotateZ('+rz+'deg) scale('+s+') translate3d('+-cx+'px,'+-cy+'px,0)';
   for(var i=0;i<tiles.length;i++){
     var t=tiles[i],o;
@@ -245,7 +285,7 @@ function render(p,force){
     if(force||Math.abs(o-t.o)>.002){t.o=o;t.el.style.opacity=o;t.el.style.transform=LITE?'':'translateZ('+(t.z-(1-o)*260)+'px)'}
     if(t.v){t.v._vis=MODE2&&PATH?(i===0?o>.05:!!t.inv&&o>.3):o>.05;t.v._t=t}
   }
-  var k=clamp((p-.9)/.08);fxLevel=k;$('#end').style.opacity=k;$('#glow').style.opacity=k*.9;
+  var k=LITE?0:clamp((p-.9)/.08);fxLevel=k;$('#end').style.opacity=k;$('#glow').style.opacity=k*.9;
   $('#end').style.pointerEvents='none';
   if(k>=1&&!mailOn)showMail();
 }
