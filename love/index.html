@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Our Memories</title>
+<title>loveyou</title>
 <meta name="claude:search" content="Esperienza romantica cinematografica su sfondo nero: una frase d’apertura, un pulsante PLAY e un enorme zoom out che rivela un collage di foto e video con bordi arrotondati, fino al messaggio finale di Capodanno. Simile a un film interattivo o a un infinite zoom. In anteprima mostra tessere segnaposto.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
@@ -59,6 +59,14 @@ body{height:100vh;overflow:hidden;touch-action:none}
 #letter h3{margin:0 0 .6em;font-weight:300;font-style:italic;color:var(--gold);font-size:clamp(24px,6vw,32px)}
 #letter p{margin:0 0 1em;font-size:clamp(18px,4.6vw,22px);line-height:1.5;white-space:pre-line}
 #letter b{position:absolute;top:8px;right:16px;font-size:32px;font-weight:300;cursor:pointer}
+#snd{display:none!important}
+#tap{margin:0;opacity:0;color:var(--gold);font-size:20px;font-style:italic;letter-spacing:.08em}
+#spo{font:inherit;font-size:18px;letter-spacing:.3em;color:var(--tx);background:transparent;border:1px solid rgba(232,194,138,.55);border-radius:99px;padding:13px 36px;cursor:pointer}
+#lock.done #spo{display:none}
+#sp{position:fixed;inset:0;z-index:70;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:0 8vw;text-align:center}
+#sp video{width:min(72vw,42vh);aspect-ratio:3/4;object-fit:cover;border-radius:36px;background:#111}
+#sp p{margin:0;font-style:italic;font-size:clamp(24px,6vw,34px);line-height:1.3}
+#sp b{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px;font-size:34px;font-weight:300;cursor:pointer}
 </style>
 </head>
 <body class="lock">
@@ -70,8 +78,9 @@ body{height:100vh;overflow:hidden;touch-action:none}
 <button id="mail" aria-label="Messaggio">✉️<i>1</i></button>
 <div id="letter"><div class="card"><b>×</b><h3 id="lh"></h3><p id="lp"></p></div></div>
 <div id="intro">
-  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v4</small>
+  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v5</small>
   <p id="line">“Ho raccolto un po’ dei nostri momenti più belli…”</p>
+  <p id="tap">tocca per iniziare ❤️</p>
   <button class="btn" id="go">PLAY</button>
   <button class="btn" id="pick">Prova con le tue foto</button>
   <input id="file" type="file" multiple accept="image/*,video/*" hidden>
@@ -82,7 +91,9 @@ body{height:100vh;overflow:hidden;touch-action:none}
   <h2 id="lt">Ho una sorpresa per te…<br>si aprirà a mezzanotte di Capodanno</h2>
   <div id="cd"><div><b id="cd-d">--</b><span>giorni</span></div><div><b id="cd-h">--</b><span>ore</span></div><div><b id="cd-m">--</b><span>minuti</span></div><div><b id="cd-s">--</b><span>secondi</span></div></div>
   <p class="sub">1 gennaio 2027 · 00:00</p>
+  <button id="spo">SPOILER</button>
 </div>
+<div id="sp"><b>×</b><video muted loop playsinline preload="none" poster="assets/video-09.jpg" src="assets/video-09.mp4"></video><p>Mi dispiace, scherzavo…<br>niente spoiler 😜</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -180,7 +191,7 @@ function build(){
 }
 
 /* ---- modalità 2 (?anteprima2): la telecamera scorre sul piano da una foto all'altra ---- */
-var MODE2=/[?&]anteprima2/.test(location.search),PATH=null,SP=1,SE=1,OFFX=0,OFFY=0,PEND=.8,TOTAL=85;
+var MODE2=!/[?&]anteprima(?!2)/.test(location.search),PATH=null,SP=1,SE=1,OFFX=0,OFFY=0,PEND=.8,TOTAL=85;
 /* telefono: meno memoria (niente livelli 3D, foto ridotte, pochi video) per evitare che il browser ricarichi la pagina */
 var LITE=MODE2&&matchMedia('(pointer:coarse)').matches;
 if(LITE)document.head.insertAdjacentHTML('beforeend','<style>#world{will-change:auto;transform-style:flat}.tile{backface-visibility:visible}#stage{perspective:none}</style>');
@@ -398,7 +409,8 @@ function loop(){
 /* ---- avvio ---- */
 function intro(){
   var tl=gsap.timeline();
-  tl.to('#line',{opacity:1,duration:4,ease:'power1.inOut'}).call(play,null,'+=2.5');
+  tl.to('#line',{opacity:1,duration:4,ease:'power1.inOut'}).to('#tap',{opacity:1,duration:1},'+=.3');
+  $('#intro').addEventListener('click',function(e){if(e.target.id!=='pick'&&e.target.id!=='file'){tl.progress(1);play()}});
   if(demo)tl.to('#pick',{opacity:.7,duration:1},'<');
 }
 
@@ -456,6 +468,9 @@ async function init(){
 var OPEN_AT=new Date(2027,0,1,0,0,0).getTime();
 var bypass=/[?&]anteprima/.test(location.search); /* per controllarlo prima: index.html?anteprima */
 function pad(n){return n<10?'0'+n:''+n}
+function closeSp(){$('#sp').style.display='none';$('#sp video').pause()}
+$('#spo').addEventListener('click',function(){$('#sp').style.display='flex';var v=$('#sp video');v.muted=true;v.currentTime=0;v.play().catch(function(){})});
+$('#sp b').addEventListener('click',closeSp);
 function gate(){
   if(bypass||Date.now()>=OPEN_AT){init();return}
   var lock=$('#lock');lock.classList.add('on');
@@ -465,6 +480,7 @@ function gate(){
       clearInterval(t);
       $('#cd-d').textContent=$('#cd-h').textContent=$('#cd-m').textContent=$('#cd-s').textContent='00';
       lock.classList.add('done');
+      closeSp();
       $('#lt').innerHTML='Buon anno, amore mio ❤️';
       init();
       setTimeout(function(){gsap.to(lock,{opacity:0,duration:2.5,onComplete:function(){lock.classList.remove('on')}})},2500);
