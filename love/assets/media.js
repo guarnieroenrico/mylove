@@ -6,364 +6,305 @@ window.MEDIA = [
   "src": "assets/video-08.mp4",
   "type": "video",
   "w": 384,
-  "h": 848,
-  "word": "Imbronciata"
+  "h": 848
  },
  {
   "src": "assets/foto-02.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Freddo"
+  "h": 1400
  },
  {
   "src": "assets/foto-03.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Fascino"
+  "h": 1400
  },
  {
   "src": "assets/video-01.mp4",
   "type": "video",
   "w": 768,
-  "h": 576,
-  "word": "Caos"
+  "h": 576
  },
  {
   "src": "assets/foto-04.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Dispettosa"
+  "h": 1400
  },
  {
   "src": "assets/foto-05.jpg",
   "w": 646,
-  "h": 1400,
-  "word": "Complici"
+  "h": 1400
  },
  {
   "src": "assets/foto-01.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Tramonto"
+  "h": 1400
  },
  {
   "src": "assets/foto-06.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Viaggio"
+  "h": 1400
  },
  {
   "src": "assets/video-02.mp4",
   "type": "video",
   "w": 768,
-  "h": 576,
-  "word": "Distratti"
+  "h": 576
  },
  {
   "src": "assets/foto-07.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Pazzerella"
+  "h": 1400
  },
  {
   "src": "assets/foto-08.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Passeggiata"
+  "h": 1400
  },
  {
   "src": "assets/foto-09.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Golosa"
+  "h": 1400
  },
  {
   "src": "assets/video-03.mp4",
   "type": "video",
   "w": 1024,
-  "h": 576,
-  "word": "Risatina"
+  "h": 576
  },
  {
   "src": "assets/foto-10.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Linguaccia"
+  "h": 1400
  },
  {
   "src": "assets/foto-11.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Vicini"
+  "h": 1400
  },
  {
   "src": "assets/foto-12.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Sguardo"
+  "h": 1400
  },
  {
   "src": "assets/video-04.mp4",
   "type": "video",
   "w": 1024,
-  "h": 576,
-  "word": "Cielo"
+  "h": 576
  },
  {
   "src": "assets/foto-13.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Appoggiata"
+  "h": 1400
  },
  {
   "src": "assets/foto-14.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Occhi"
+  "h": 1400
  },
  {
   "src": "assets/foto-15.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Unghie"
+  "h": 1400
  },
  {
   "src": "assets/video-05.mp4",
   "type": "video",
   "w": 768,
-  "h": 576,
-  "word": "Svista"
+  "h": 576
  },
  {
   "src": "assets/foto-16.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Pensierosa"
+  "h": 1400
  },
  {
   "src": "assets/foto-17.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Spalla"
+  "h": 1400
  },
  {
   "src": "assets/foto-18.jpg",
   "w": 872,
-  "h": 1400,
-  "word": "Pigiama"
+  "h": 1400
  },
  {
   "src": "assets/video-06.mp4",
   "type": "video",
   "w": 768,
-  "h": 576,
-  "word": "Ciao"
+  "h": 576
  },
  {
   "src": "assets/foto-19.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Dormiglia"
+  "h": 1400
  },
  {
   "src": "assets/foto-20.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Prospettive"
+  "h": 1400
  },
  {
   "src": "assets/foto-21.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Curiosa"
+  "h": 1400
  },
  {
   "src": "assets/video-07.mp4",
   "type": "video",
   "w": 480,
-  "h": 368,
-  "word": "Birichina"
+  "h": 368
  },
  {
   "src": "assets/foto-22.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Stanca"
+  "h": 1400
  },
  {
   "src": "assets/foto-23.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Sole"
+  "h": 1400
  },
  {
   "src": "assets/foto-24.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Sonnellino"
+  "h": 1400
  },
  {
   "src": "assets/foto-25.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Sorrisi"
+  "h": 1400
  },
  {
   "src": "assets/foto-26.jpg",
   "w": 1050,
-  "h": 1400,
-  "word": "Occhioni"
+  "h": 1400
  },
  {
   "src": "assets/foto-27.jpg",
   "w": 646,
-  "h": 1400,
-  "word": "Merenda"
+  "h": 1400
  },
  {
   "src": "assets/foto-28.jpg",
   "w": 646,
-  "h": 1400,
-  "word": "Copertina"
+  "h": 1400
  },
  {
   "src": "assets/foto-29.jpg",
   "w": 645,
-  "h": 1400,
-  "word": "Risate"
+  "h": 1400
  },
  {
   "src": "assets/foto-30.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Ti ascolto"
+  "h": 1000
  },
  {
   "src": "assets/foto-31.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Telefono"
+  "h": 1000
  },
  {
   "src": "assets/foto-32.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Natale"
+  "h": 1000
  },
  {
   "src": "assets/foto-33.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Sfilata"
+  "h": 1000
  },
  {
   "src": "assets/foto-34.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Allegria"
+  "h": 1000
  },
  {
   "src": "assets/foto-35.jpg",
   "w": 750,
-  "h": 1000,
-  "word": "Studiosa"
+  "h": 1000
  },
  {
   "src": "assets/foto-36.jpg",
   "w": 750,
-  "h": 1000,
-  "word": "Imbarazzo"
+  "h": 1000
  },
  {
   "src": "assets/foto-37.jpg",
   "w": 750,
-  "h": 1000,
-  "word": "Assetata"
+  "h": 1000
  },
  {
   "src": "assets/foto-38.jpg",
   "w": 750,
-  "h": 1000,
-  "word": "Sbuffo"
+  "h": 1000
  },
  {
   "src": "assets/video-09.mp4",
   "type": "video",
   "w": 540,
-  "h": 720,
-  "word": "Notte"
+  "h": 720
  },
  {
   "src": "assets/foto-39.jpg",
   "w": 750,
-  "h": 1000,
-  "word": "Pazienza"
+  "h": 1000
  },
  {
   "src": "assets/foto-40.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Cappuccio"
+  "h": 1000
  },
  {
   "src": "assets/foto-41.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Skincare"
+  "h": 1000
  },
  {
   "src": "assets/foto-42.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Pallone"
+  "h": 1000
  },
  {
   "src": "assets/foto-43.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Buffa"
+  "h": 1000
  },
  {
   "src": "assets/foto-44.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Spuntino"
+  "h": 1000
  },
  {
   "src": "assets/foto-45.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Pronta"
+  "h": 1000
  },
  {
   "src": "assets/foto-46.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Cuore"
+  "h": 1000
  },
  {
   "src": "assets/foto-47.jpg",
   "w": 461,
-  "h": 1000,
-  "word": "Schiacciata"
+  "h": 1000
  },
  {
   "src": "assets/foto-48.jpg",
   "w": 750,
-  "h": 1000,
-  "word": "Sorpresa"
+  "h": 1000
  },
  {
   "src": "assets/foto-49.jpg",
   "w": 750,
-  "h": 1000,
-  "word": "Emozione"
+  "h": 1000
  },
  {
   "src": "assets/foto-50.jpg",
   "w": 750,
-  "h": 1000,
-  "word": "Rose"
+  "h": 1000
  }
 ];
 // Musica (opzionale): copia una canzone in assets/ e togli le // qui sotto.
