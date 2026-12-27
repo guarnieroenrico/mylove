@@ -81,7 +81,7 @@ body{height:100vh;overflow:hidden;touch-action:none}
 <button id="mail" aria-label="Messaggio">✉️<i>1</i></button>
 <div id="letter"><b>×</b><pre id="term"><span id="tout"></span><span id="tcur"></span></pre></div>
 <div id="intro">
-  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v9</small>
+  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v10</small>
   <p id="line">“Ho raccolto un po’ dei nostri momenti più belli…”</p>
   <p id="tap">tocca per iniziare ❤️</p>
   <button class="btn" id="go">PLAY</button>
@@ -308,26 +308,43 @@ function render(p,force){
 var mailOn=false,LDEF={title:'Per te ❤️',text:'Buon compleanno e buon anno, amore mio.\n\nGrazie per ogni momento che abbiamo vissuto insieme: sei la parte più bella delle mie giornate.\n\nTi voglio bene.'};
 function showMail(){
   mailOn=true;
-  setTimeout(function(){codeRain(function(){openLetter(true)})},4000); /* dopo le foto parte da sola */
+  setTimeout(function(){codeRain(function(){openLetter(true)})},1800); /* dopo le foto parte da sola */
 }
 /* pioggia di codice che porta alla scena del terminale */
 function codeRain(done){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}
-  var cv=document.createElement('canvas'),w=cv.width=innerWidth,hh=cv.height=innerHeight,fs=Math.max(14,Math.round(w/26)),n=Math.ceil(w/fs),d=[],on=true,T='01{}<>/;=$#%&*+-[]()',g=cv.getContext('2d');
+  var dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight,cv=document.createElement('canvas'),g=cv.getContext('2d'),on=true,cols=[],
+      T='01{}<>/;=$#%&*+-[]()?:!~^'.split(''),rd=function(a,b){return a+Math.random()*(b-a)};
+  cv.width=W*dpr;cv.height=H*dpr;
   cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:34;opacity:0;pointer-events:none';document.body.appendChild(cv);
-  for(var c=0;c<n;c++)d.push(Math.random()*-25);
-  gsap.to(cv,{opacity:1,duration:.6});
-  (function f(){
+  /* due strati: caratteri piccoli e lenti sullo sfondo, grandi e veloci davanti */
+  [{fs:Math.max(11,Math.round(W/32)),al:.5,s0:.22,s1:.4,step:1},{fs:Math.max(16,Math.round(W/17)),al:1,s0:.32,s1:.62,step:1}].forEach(function(L){
+    for(var x=0;x<W;x+=L.fs)cols.push({x:x,fs:L.fs,al:L.al,y:rd(-H*.9,-20),v:L.fs*rd(L.s0,L.s1),last:null,gy:-1e9});
+  });
+  gsap.to(cv,{opacity:1,duration:.5});
+  function frame(){
     if(!on)return;
-    g.fillStyle='rgba(0,0,0,.13)';g.fillRect(0,0,w,hh);g.font=fs+'px ui-monospace,Menlo,Consolas,monospace';
-    for(var c=0;c<n;c++){
-      g.fillStyle=Math.random()<.07?'#eaffef':'#4be37a';
-      g.fillText(T[Math.floor(Math.random()*T.length)],c*fs,d[c]*fs);
-      if(d[c]*fs>hh&&Math.random()>.95)d[c]=0;d[c]++;
-    }
-    setTimeout(f,42);
-  })();
-  setTimeout(function(){done();gsap.to(cv,{opacity:0,duration:.9,delay:.5,onComplete:function(){on=false;cv.remove()}})},2400);
+    g.setTransform(dpr,0,0,dpr,0,0);
+    g.fillStyle='rgba(0,0,0,.085)';g.fillRect(0,0,W,H);
+    cols.forEach(function(c){
+      c.y+=c.v;
+      if(c.y-c.gy>=c.fs){
+        g.font=c.fs+'px ui-monospace,Menlo,Consolas,monospace';g.textBaseline='top';
+        if(c.last){ /* il carattere appena sorpassato diventa verde (o rosa se è un cuore) */
+          g.shadowBlur=0;g.fillStyle='#000';g.fillRect(c.x,c.last.y,c.fs,c.fs);
+          g.globalAlpha=c.al;g.fillStyle=c.last.heart?'#ff6f91':'#34e072';g.fillText(c.last.ch,c.x,c.last.y);
+        }
+        var heart=Math.random()<.035,ch=heart?'♥':T[Math.floor(Math.random()*T.length)];
+        g.globalAlpha=c.al;g.shadowColor=heart?'#ff6f91':'#7dffa8';g.shadowBlur=c.fs*.7;
+        g.fillStyle=heart?'#ffd0dc':'#eafff0';g.fillText(ch,c.x,c.y);g.shadowBlur=0;g.globalAlpha=1;
+        c.last={ch:ch,y:c.y,heart:heart};c.gy=c.y;
+      }
+      if(c.y>H+c.fs*2){c.y=rd(-H*.4,-10);c.gy=-1e9;c.last=null;c.v=c.fs*rd(c.al<1?.22:.32,c.al<1?.4:.62)}
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  setTimeout(function(){done();gsap.to(cv,{opacity:0,duration:1,delay:.4,onComplete:function(){on=false;cv.remove()}})},2900);
 }
 $('#mail').addEventListener('click',function(){openLetter(false)});
 function openLetter(boot){
