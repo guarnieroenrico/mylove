@@ -54,11 +54,14 @@ body{height:100vh;overflow:hidden;touch-action:none}
 #mail i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ff3b5c;color:#fff;font:700 13px/20px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #000}
 #mail.read i{display:none}
 @keyframes ring{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-14deg)}72%{transform:rotate(12deg)}78%{transform:rotate(-9deg)}84%{transform:rotate(6deg)}90%{transform:rotate(0)}}
-#letter{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:6vw;opacity:0}
-#letter .card{position:relative;max-width:520px;max-height:84vh;overflow:auto;padding:38px 30px 30px;border-radius:22px;background:linear-gradient(160deg,#2a1a10,#120a06);border:1px solid rgba(232,194,138,.4);box-shadow:0 0 70px rgba(232,194,138,.2);text-align:left}
-#letter h3{margin:0 0 .6em;font-weight:300;font-style:italic;color:var(--gold);font-size:clamp(24px,6vw,32px)}
-#letter p{margin:0 0 1em;font-size:clamp(18px,4.6vw,22px);line-height:1.5;white-space:pre-line}
-#letter b{position:absolute;top:8px;right:16px;font-size:32px;font-weight:300;cursor:pointer}
+#letter{position:fixed;inset:0;z-index:35;background:#000;display:none;opacity:0;box-sizing:border-box;padding:calc(58px + env(safe-area-inset-top,0px)) 5vw calc(6vh + env(safe-area-inset-bottom,0px))}
+#term{margin:0 auto;max-width:70ch;height:100%;overflow:auto;scrollbar-width:none;font:clamp(14px,4vw,24px)/1.55 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#d3f5da;white-space:pre-wrap;text-shadow:0 0 10px rgba(110,255,150,.18)}
+#term::-webkit-scrollbar{display:none}
+#letter .pr{color:#5af78e}
+#letter .dim{color:#6b8f74}
+#tcur{display:inline-block;width:.58em;height:1.15em;margin-left:1px;vertical-align:text-bottom;background:#d3f5da;animation:tb 1.06s steps(1) infinite}
+@keyframes tb{50%{opacity:0}}
+#letter b{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;width:46px;height:46px;line-height:46px;text-align:center;font-size:32px;font-weight:300;color:#6b8f74;cursor:pointer}
 #snd{display:none!important}
 #tap{margin:0;opacity:0;color:var(--gold);font-size:20px;font-style:italic;letter-spacing:.08em}
 #spo{font:inherit;font-size:18px;letter-spacing:.3em;color:var(--tx);background:transparent;border:1px solid rgba(232,194,138,.55);border-radius:99px;padding:13px 36px;cursor:pointer}
@@ -76,9 +79,9 @@ body{height:100vh;overflow:hidden;touch-action:none}
 <button id="snd" aria-label="Musica">♪</button>
 <div id="lb"><b>×</b></div>
 <button id="mail" aria-label="Messaggio">✉️<i>1</i></button>
-<div id="letter"><div class="card"><b>×</b><h3 id="lh"></h3><p id="lp"></p></div></div>
+<div id="letter"><b>×</b><pre id="term"><span id="tout"></span><span id="tcur"></span></pre></div>
 <div id="intro">
-  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v7</small>
+  <small id="ver" style="position:absolute;bottom:12px;opacity:.35">v8</small>
   <p id="line">“Ho raccolto un po’ dei nostri momenti più belli…”</p>
   <p id="tap">tocca per iniziare ❤️</p>
   <button class="btn" id="go">PLAY</button>
@@ -306,31 +309,60 @@ var mailOn=false,LDEF={title:'Per te ❤️',text:'Buon compleanno e buon anno, 
 function showMail(){
   mailOn=true;var m=$('#mail');m.classList.add('on','ring');
   gsap.to(m,{opacity:1,duration:1.2,delay:.8});
+  setTimeout(openLetter,5500); /* la lettera parte da sola dopo le foto */
 }
-$('#mail').addEventListener('click',function(){
+$('#mail').addEventListener('click',function(){openLetter()});
+function openLetter(){
   if(auto){auto.kill();auto=null}
-  this.classList.remove('ring');this.classList.add('read');
-  var L=window.LETTER||LDEF;$('#lh').textContent=L.title;$('#lp').textContent='';
-  var l=$('#letter');l.style.display='flex';gsap.to(l,{opacity:1,duration:.4});
-  typeLetter(L.text);
+  var m=$('#mail');m.classList.remove('ring');m.classList.add('read');
+  var l=$('#letter');l.style.display='block';gsap.to(l,{opacity:1,duration:1.4});
+  termWrite((window.LETTER||LDEF).text);
   try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
-});
-var typeT=null;
-function typeLetter(txt){
-  clearTimeout(typeT);var el=$('#lp'),card=document.querySelector('#letter .card'),i=0,ch=Array.from(txt);
-  var done=document.createElement('span'),rest=document.createElement('span');
-  rest.style.visibility='hidden';rest.textContent=txt; /* il testo intero occupa subito lo spazio, il riquadro non cambia altezza */
-  el.textContent='';el.appendChild(done);el.appendChild(rest);
+}
+/* ---- lettera in stile terminale ---- */
+var termRun=0,termDone=true,termFull=null;
+function termWrite(txt){
+  var run=++termRun,out=$('#tout'),term=$('#term'),PR='user@pc:~$ ',CMD='cat > lettera.txt';termDone=false;
+  out.textContent='';
+  var pb=document.createElement('span');pb.textContent='MMMMMMMMMM';pb.style.cssText='position:absolute;visibility:hidden;white-space:pre';term.appendChild(pb);
+  var cw=pb.getBoundingClientRect().width/10;pb.remove();
+  var cols=Math.max(22,Math.min(66,Math.floor(term.clientWidth/cw)-1));
+  function wrapPar(t){var lines=[],l='';t.split(' ').forEach(function(w){if((l+' '+w).trim().length>cols){lines.push(l);l=w}else l=l?l+' '+w:w});lines.push(l);return lines}
+  var TXT=txt.split(/\n\s*\n/).map(function(p){return wrapPar(p.replace(/\s*\n\s*/g,' ')).join('\n')}).join('\n\n')+'\n';
+  var node=null;
+  function put(s){if(!node||node.parentNode!==out){node=document.createTextNode('');out.appendChild(node)}node.nodeValue+=s;term.scrollTop=term.scrollHeight}
+  function echo(html){var s=document.createElement('span');s.innerHTML=html;out.appendChild(s);node=null;term.scrollTop=term.scrollHeight}
+  var prompt=function(){echo('<span class="pr">'+PR+'</span>')};
+  function fin(){termDone=true;termFull=null}
+  /* tocco sullo schermo: scrive subito tutto il resto */
+  termFull=function(){termRun++;out.textContent='';node=null;prompt();put(CMD+'\n'+TXT);echo('<span class="dim">^D</span>\n');prompt();fin()};
+  var RW=['qwertyuiop','asdfghjkl','zxcvbnm'];
+  function near(c){for(var r=0;r<3;r++){var k=RW[r].indexOf(c);if(k>-1){var v=[RW[r][k-1],RW[r][k+1]].filter(Boolean);return v[Math.floor(Math.random()*v.length)]}}return c}
+  var R=function(a,b){return a+Math.random()*(b-a)},OPS=[];
+  Array.from(CMD).forEach(function(c){OPS.push(['t',c])});OPS.push(['p',400],['t','\n'],['p',800]);
+  var ch=Array.from(TXT);
+  ch.forEach(function(c,k){
+    var pv=ch[k-1]||'',nx=ch[k+1]||'';
+    if(/[a-z]/.test(c)&&/[a-z]/.test(pv)&&/[a-z]/.test(nx)&&Math.random()<.012){OPS.push(['t',near(c)],['p',R(160,360)],['b'],['p',80],['t',c]);return}
+    OPS.push(['t',c]);
+    if('.!?'.indexOf(c)>-1&&nx===' ')OPS.push(['p',R(260,520)]);
+    else if(c===',')OPS.push(['p',R(90,200)]);
+    else if(c==='\n')OPS.push(['p',nx==='\n'?150:(pv==='\n'?800:180)]);
+  });
+  prompt();
+  var i=0;
   (function step(){
-    if(i>=ch.length)return;
-    var c=ch[i++];done.textContent+=c;rest.textContent=ch.slice(i).join('');
-    var d=/[.!?]/.test(c)?260:/[,;:]/.test(c)?110:c==='\n'?200:20;var rr=done.getClientRects();if(rr.length){var yb=rr[rr.length-1].bottom-card.getBoundingClientRect().top+card.scrollTop;if(yb>card.clientHeight-30)card.scrollTop=yb-card.clientHeight+40}
-    typeT=setTimeout(step,d);
+    if(run!==termRun)return;
+    if(i>=OPS.length){setTimeout(function(){if(run!==termRun)return;echo('<span class="dim">^D</span>\n');prompt();fin()},900);return}
+    var op=OPS[i++];
+    if(op[0]==='p'){setTimeout(step,op[1]);return}
+    if(op[0]==='t')put(op[1]);else if(node)node.nodeValue=node.nodeValue.slice(0,-1);
+    setTimeout(step,op[0]==='b'?70:R(22,58));
   })();
-  card.onclick=function(){clearTimeout(typeT);done.textContent=txt;rest.textContent='';card.onclick=null};
 }
 $('#letter').addEventListener('click',function(e){
-  if(e.target===this||e.target.tagName==='B'){clearTimeout(typeT);gsap.to(this,{opacity:0,duration:.3,onComplete:function(){$('#letter').style.display='none'}})}
+  if(e.target.tagName==='B'){termRun++;termDone=true;termFull=null;gsap.to(this,{opacity:0,duration:.4,onComplete:function(){$('#letter').style.display='none'}});return}
+  if(!termDone&&termFull)termFull();
 });
 
 /* ---- lightbox ---- */
